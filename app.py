@@ -6,8 +6,11 @@ from fastapi import FastAPI, Request, Depends, HTTPException
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from pydantic import BaseModel
+from fastapi.staticfiles import StaticFiles
 
 app = FastAPI(title="JetPurple Investor Portal")
+if os.path.isdir("assets"):
+    app.mount("/assets", StaticFiles(directory="assets"), name="assets")
 security = HTTPBasic()
 SECRET = os.environ.get("SECRET_KEY", secrets.token_hex(32))
 WINDOW_HOURS = float(os.environ.get("WINDOW_HOURS", "3"))
@@ -216,6 +219,10 @@ th{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft
 .fine{font-size:10.5px;color:var(--soft);line-height:1.8;border-top:1px solid var(--line);margin-top:50px;padding-top:22px;text-align:justify}
 .cta{display:inline-block;background:var(--purple);color:#fff;padding:15px 34px;border-radius:6px;text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-top:18px}
 .timeline{border-left:2px solid var(--line);padding-left:24px}.timeline div{margin-bottom:16px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.gal figure{margin:0}.gal img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+.gal figcaption{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-top:7px}
+.gal .wide{grid-column:1/-1}@media(max-width:700px){.gal{grid-template-columns:1fr}}
 .timeline b{color:var(--purple);font-weight:600;margin-right:10px;font-family:'Playfair Display',serif;font-size:19px}
 </style></head><body>
 <div class="bar"><b><span>Jet</span>Purple · Investor Data Room</b><span class="win">Confidential — window closes in <span id=cd>—</span></span></div>
@@ -244,6 +251,25 @@ SITE_BODY = """
  <div class="grid">
   <div class="panel"><h4>The Cabin</h4><p style="font-size:14px">First & Business suites only, full privacy doors, lie-flat beds — the lowest seating density in the airline industry, designed by SeymourPowell. Arrive 15–30 minutes before departure at private terminals (BUR Hangar 25 · EWR · London Biggin Hill).</p></div>
   <div class="panel"><h4>The Integration</h4><p style="font-size:14px">Private-jet and helicopter feeder legs plus a plane-side luxury ground fleet close the journey from the guest's front door to the destination door — coordinated end-to-end by JetPurple's AI operations platform. LA–London flies via NYC with a complimentary layover of up to 3 days.</p></div>
+ </div>
+</section>
+
+<section data-sec="cabin">
+ <div class="kicker">Cabin Innovation</div>
+ <h2>The hourglass aisle.<br>A cabin no airline has built.</h2>
+ <div class="lede">The world's first all-suites airline cabin — designed by SeymourPowell, completed by Citadel Completions — with an innovative mixed First and Business class layout woven along a serpentine "hourglass" aisle that trades wasted corridor for living space.</div>
+ <div class="grid">
+  <div class="panel"><h4>Mixed-Class Hourglass Layout</h4><p style="font-size:14px">First and Business suites interleave along the curving aisle, giving every suite full privacy doors, direct aisle access, and the industry's largest inflight bed and flatscreen — at the lowest seating density flying. Select First suites feature a private in-suite lavatory.</p></div>
+  <div class="panel"><h4>Bar, Lounge & Wellness</h4><p style="font-size:14px">Where the hourglass widens, the cabin becomes social: an inflight bar and lounge for guests who want company, and a wellness center for those who don't — treatment space, recovery lighting and rest programming designed around long-haul arrival readiness.</p></div>
+ </div>
+ <div class="gal">
+  <figure class="wide"><img src="/assets/cabin-render.jpg" alt="All-suites cabin render, hourglass aisle"><figcaption>The all-suites cabin — mixed First & Business along the hourglass aisle (SeymourPowell)</figcaption></figure>
+  <figure><img src="/assets/cabin-cutaway.jpg" alt="Cabin cutaway"><figcaption>Cutaway — mixed-class suite layout</figcaption></figure>
+  <figure><img src="/assets/bar-lounge.jpg" alt="Inflight bar and lounge"><figcaption>The inflight bar & lounge</figcaption></figure>
+  <figure><img src="/assets/suite-bed.jpg" alt="First suite with lie-flat bed"><figcaption>First suite — the industry's largest inflight bed</figcaption></figure>
+  <figure><img src="/assets/suite-lounge.jpg" alt="Suite lounge with flatscreen"><figcaption>Suite lounge — biggest flatscreen in the sky</figcaption></figure>
+  <figure><img src="/assets/suite-rest.jpg" alt="Suite prepared for rest"><figcaption>Turned down for rest</figcaption></figure>
+  <figure><img src="/assets/suite-lavatory.jpg" alt="In-suite lavatory" onerror="this.parentElement.style.display='none'"><figcaption>First suite — private in-suite lavatory</figcaption></figure>
  </div>
 </section>
 
